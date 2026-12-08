@@ -1,0 +1,502 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Event",
+      "description": "Un grup/eveniment Secret Santa cu maxim 50 de participanți și buget de până la 300 MDL.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Denumirea evenimentului Secret Santa.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "description": "Detalii opționale sau reguli scurte pentru grup.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "budgetMdl": {
+          "type": "integer",
+          "description": "Bugetul maxim pentru cadou în MDL (între 1 și 300 MDL)."
+        },
+        "maxParticipants": {
+          "type": "integer",
+          "description": "Capacitatea maximă de participanți (între 2 și 50)."
+        },
+        "exchangeDate": {
+          "type": "string",
+          "description": "Data schimbului de cadouri în format YYYY-MM-DD sau gol.",
+          "minLength": 0,
+          "maxLength": 30,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "location": {
+          "type": "string",
+          "description": "Locația opțională a schimbului de cadouri.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Cod unic de invitare pentru alăturare.",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID-ul organizatorului care a creat evenimentul.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Numele afișat al organizatorului.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Starea curentă a evenimentului (completed este stare terminală).",
+          "enum": ["open", "drawn", "completed"]
+        },
+        "participantCount": {
+          "type": "integer",
+          "description": "Numărul curent de participanți înscriși (0..50)."
+        },
+        "drawnAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data și ora ultimei extrageri aleatorii (sau null)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server la creare."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server la ultima actualizare."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "budgetMdl",
+        "maxParticipants",
+        "exchangeDate",
+        "location",
+        "inviteCode",
+        "ownerId",
+        "ownerName",
+        "status",
+        "participantCount",
+        "drawnAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Index de căutare exactă după codul de invitație (fără listare publică, fără PII).",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "budgetMdl": {
+          "type": "integer",
+          "description": "Bugetul maxim în MDL (1..300)."
+        },
+        "maxParticipants": {
+          "type": "integer",
+          "description": "Capacitatea maximă (2..50)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "drawn", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "code",
+        "title",
+        "ownerId",
+        "budgetMdl",
+        "maxParticipants",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserEventMembership": {
+      "title": "UserEventMembership",
+      "description": "Lista privată a evenimentelor create sau la care s-a alăturat un utilizator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "participant"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "budgetMdl": {
+          "type": "integer",
+          "description": "Buget maxim în MDL (1..300)."
+        },
+        "exchangeDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "drawn", "completed"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "eventId",
+        "role",
+        "title",
+        "inviteCode",
+        "budgetMdl",
+        "exchangeDate",
+        "status",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "EventMember": {
+      "title": "EventMember",
+      "description": "Document Master Gate ce atestă apartenența unui cont autentificat la un eveniment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "participant"]
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "eventId", "role", "inviteCode", "displayName", "createdAt"]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "Participant într-un eveniment Secret Santa (până la 50 per eveniment), cu wishlist opțional (0..8 articole).",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "description": "Departament, echipă sau indiciu scurt (fără email/telefon).",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "claimedByUid": {
+          "type": "string",
+          "description": "UID-ul utilizatorului care a revendicat acest loc, sau gol dacă a fost adăugat de organizator.",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "wishlistNote": {
+          "type": "string",
+          "description": "Preferințe generale, mărimi, culori sau alergii (opțional).",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "wishlistItems": {
+          "type": "array",
+          "description": "Listă strict limitată la maxim 8 dorințe (obiecte cu id, title, priceMdl <= 300, url, note)."
+        },
+        "wishlistCount": {
+          "type": "integer",
+          "description": "Numărul de articole din wishlistItems (0..8)."
+        },
+        "hasViewedDraw": {
+          "type": "boolean",
+          "description": "Indică dacă participantul și-a deschis plicul secret."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "name",
+        "note",
+        "claimedByUid",
+        "addedByUid",
+        "wishlistNote",
+        "wishlistItems",
+        "wishlistCount",
+        "hasViewedDraw",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExclusionRule": {
+      "title": "ExclusionRule",
+      "description": "Regulă de excludere între doi participanți pentru extragerea aleatorie.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "giverParticipantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blockedParticipantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mutual": {
+          "type": "boolean",
+          "description": "Dacă este true, excluderea se aplică în ambele sensuri."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "giverParticipantId",
+        "blockedParticipantId",
+        "mutual",
+        "createdByUid",
+        "createdAt"
+      ]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Pereche privată de Secret Santa: cine oferă cui. Citibilă strict de ofertant sau de organizator.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "giverParticipantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "giverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "giverUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientParticipantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "giftStatus": {
+          "type": "string",
+          "enum": ["pending", "bought", "wrapped"]
+        },
+        "openedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data la care a fost deschis plicul (sau null)."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "giverParticipantId",
+        "giverName",
+        "giverUid",
+        "recipientParticipantId",
+        "recipientName",
+        "giftStatus",
+        "openedAt",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Evenimentele Secret Santa (maxim 50 participanți, buget maxim 300 MDL)."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Index de căutare exactă după codul de invitație (fără listare)."
+    },
+    "/userEvents/{userId}/memberships/{eventId}": {
+      "schema": { "$ref": "#/entities/UserEventMembership" },
+      "description": "Referințe private ale evenimentelor pentru fiecare utilizator autentificat."
+    },
+    "/events/{eventId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/EventMember" },
+      "description": "Lista membrilor autentificați autorizați să acceseze evenimentul (Master Gate)."
+    },
+    "/events/{eventId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Participanții înscriși într-un eveniment (până la 50) și listele lor de dorințe opționale."
+    },
+    "/events/{eventId}/exclusions/{exclusionId}": {
+      "schema": { "$ref": "#/entities/ExclusionRule" },
+      "description": "Regulile de excludere gestionate de organizator."
+    },
+    "/events/{eventId}/assignments/{giverParticipantId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Asignările secrete ale extragerii Secret Santa, protejate per participant."
+    }
+  }
+}

@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F6F4EF;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FBF9F5;
+  --color-surface-muted: #ECE8DF;
+  --color-ink: #1A1F1C;
+  --color-ink-muted: #565E59;
+  --color-border: #E0D9CC;
+  --color-border-strong: #C9BFA9;
+  --color-pine: #153B2B;
+  --color-pine-deep: #0D261B;
+  --color-berry: #A31621;
+  --color-berry-hover: #86111B;
+  --color-gold: #C8973E;
+  --color-gold-soft: #F5E6C4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A31621;
+    outline-offset: 2px;
+  }
+}
+
+/* Compositor-only festive animations */
+@keyframes twinkleBulb {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes waxPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 6px 14px rgba(163, 22, 33, 0.35));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 22px rgba(200, 151, 62, 0.45));
+  }
+}
+
+@keyframes ticketOrbit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  25% {
+    transform: translate3d(14px, -16px, 0) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(-12px, -24px, 0) rotate(-10deg);
+  }
+  75% {
+    transform: translate3d(-16px, -8px, 0) rotate(5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkleBulb var(--twinkle-duration, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-halo {
+  animation: haloBreath var(--twinkle-duration, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-sway {
+  animation: gentleSway 5.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-wax {
+  animation: waxPulse 2.8s ease-in-out infinite;
+}
+
+.animate-ticket {
+  animation: ticketOrbit var(--orbit-duration, 1.4s) ease-in-out var(--orbit-delay, 0s) infinite;
+}
+
+.envelope-perspective {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap-open {
+  transform: rotateX(-176deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-halo,
+  .animate-sway,
+  .animate-wax,
+  .animate-ticket {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-slip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

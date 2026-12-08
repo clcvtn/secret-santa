@@ -1,0 +1,6 @@
+{
+  "name": "Moș Secret",
+  "description": "Generator aleatoriu Secret Santa pentru grupuri de până la 50 de persoane, cu liste de dorințe opționale și buget de până la 300 MDL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
